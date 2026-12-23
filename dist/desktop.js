@@ -2589,7 +2589,7 @@ function renderNotch() {
         + '<div class="nudge-track__art"><img src="assets/notch-cover.webp" alt=""></div>'
         + '<div class="nudge-track__meta">'
           + '<div class="nudge-track__title">Studio ambience <span class="nudge-eq" id="nudge-eq" style="display:' + (ambient.playing ? 'inline-flex' : 'none') + '"><span></span><span></span><span></span></span></div>'
-          + '<div class="nudge-track__sub">Recorded for this site</div>'
+          + '<div class="nudge-track__sub">Music from Pixabay</div>'
           + '<div class="nudge-track__controls">'
             + '<button type="button" class="nudge-bare" data-nudge="restart" aria-label="Restart track">' + ICONS.restart + '</button>'
             + '<button type="button" class="nudge-bare nudge-bare--play" id="nudge-play" data-nudge="toggle" aria-label="' + (ambient.playing ? 'Pause' : 'Play') + '">' + (ambient.playing ? ICONS.pause : ICONS.play) + '</button>'
