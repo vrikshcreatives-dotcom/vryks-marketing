@@ -265,6 +265,18 @@ const ambient = {
   },
   applyVol() { if (this.el) this.el.volume = sysState.muted ? 0 : sysState.volume; },
   toggle() { const a = this.audio(); if (a.paused) a.play().catch(() => { this.playing = false; updateNotchAudio(); }); else a.pause(); },
+  /* Play on page load. Browsers that block sound before a gesture start on the first click, tap or key instead. */
+  autoplay() {
+    const a = this.audio(), events = ['click', 'touchend', 'keydown'];
+    const disarm = () => events.forEach(t => removeEventListener(t, start, true));
+    const start = e => {
+      if (e.target.closest?.('[data-action="lab-audio"],[data-nudge="toggle"]')) { disarm(); return; } // the button does it
+      a.play().catch(() => {});
+    };
+    a.addEventListener('playing', disarm, { once: true });
+    events.forEach(t => addEventListener(t, start, true));
+    a.play().catch(() => {});
+  },
   restart() { const a = this.audio(); a.currentTime = 0; this.current = 0; updateNotchAudio(); },
   seek(r) { const a = this.audio(); if (!isFinite(a.duration)) return; a.currentTime = Math.min(1, Math.max(0, r)) * a.duration; this.current = a.currentTime; updateNotchAudio(); }
 };
@@ -2971,6 +2983,7 @@ function init() {
     if (initialRoute === 'login') openLogin(false);
     else if (initialRoute && valid(initialRoute)) openApp(initialRoute);
   }
+  ambient.autoplay();
 }
 
 init();
